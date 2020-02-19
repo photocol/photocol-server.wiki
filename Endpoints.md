@@ -1,8 +1,19 @@
 ### User-related endpoints
-#### `/signup`
+#### POST `/signup`
+Request:
+```json
+{
+    "username": "[username]",
+    "passwordHash": "[passwordHash]"
+}
+```
+Response:
+```json
+test
+```
 
-#### `/login`
+#### POST `/login`
 
-#### `/logout`
+#### GET `/logout`
 
-#### `/userdetails`
+#### GET `/userdetails`
