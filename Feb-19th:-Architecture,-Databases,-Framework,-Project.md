@@ -1,3 +1,14 @@
+### Some Handy Data Structures
+ - Don't use hashmap: use ConcurrentHashmap
+ - volatile to ensure processor keeps variable in register
+
 ### Architecture
  - size: users, load, data amount
  - simplicity: abstraction of complex parts of code to simplify coding
+ - How is code laid out? What are we doing?
+ - ex. Client-Server: client sends requests, server responds
+
+Given a user's cart, recommend other items <I>
+ - if item in cart, do not recommend
+ - if cart <I> can form a meal with I<sub>N+1</sub>, recommend
+
