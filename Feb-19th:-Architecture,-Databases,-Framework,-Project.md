@@ -9,5 +9,5 @@
  - ex. Client-Server: client sends requests, server responds
  - ex. Given a user's cart, recommend other items <I>
     - if item in cart, do not recommend
-    - if cart <I> can form a meal with I<sub>N+1</sub>, recommend
+    - if cart \<I\> can form a meal with I<sub>N+1</sub>, recommend
 
