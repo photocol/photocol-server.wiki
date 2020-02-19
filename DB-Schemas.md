@@ -1,9 +1,11 @@
 [TODO: DB type? unspecified as yet; most likely postgresql or mysql?]
 
 ### Overview of relationships:
-User (image owner) to image: one-to-many
-Collection to image: many-to-many (use junction table)
-User (has access to image) to image (ACL): many to many (use junction table)
+- User access to image (ACL): many-to-many
+- User access to collection (ACL): many-to-many
+- Collection to image: many-to-many
+
+Junction tables are required for all of these.
 
 [Reference for one-to-one, one-to-many, and many-to-many relationships][1]
 
@@ -14,7 +16,7 @@ User (has access to image) to image (ACL): many to many (use junction table)
 - [TODO: other data???]
 
 ### Collection DB
-- ``
+- `uid`
 
 ### Image DB
 - `pid` primary key, int
