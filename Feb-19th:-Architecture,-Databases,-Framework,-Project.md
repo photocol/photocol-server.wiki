@@ -7,8 +7,7 @@
  - simplicity: abstraction of complex parts of code to simplify coding
  - How is code laid out? What are we doing?
  - ex. Client-Server: client sends requests, server responds
-
-Given a user's cart, recommend other items <I>
- - if item in cart, do not recommend
- - if cart <I> can form a meal with I<sub>N+1</sub>, recommend
+ - ex. Given a user's cart, recommend other items <I>
+    - if item in cart, do not recommend
+    - if cart <I> can form a meal with I<sub>N+1</sub>, recommend
 
