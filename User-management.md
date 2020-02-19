@@ -7,6 +7,6 @@
 - `/signup`
 - `/login`
 - `/logout`
-- `/userdetails`
+- `/username` (to show user details)
 
 [1]: ./Endpoints
