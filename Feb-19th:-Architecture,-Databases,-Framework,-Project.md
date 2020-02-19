@@ -11,6 +11,7 @@
     - if item in cart, do not recommend
     - if cart \<I\> can form a meal with I<sub>N+1</sub>, recommend
 
-Upstream 
--> [S1] -> [S2] => S2 is upstream from S1
+Upstream -> [S1] -> [S2] => S2 is upstream from S1
 
+Requirements/Constraints - What is acceptable latency error? (maybe a database is not the best idea - spreadsheet?)
+Security - Usually a business requirement; Rate Limiting per user; Encryption/Hashing of sensitive user data
