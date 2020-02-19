@@ -1,5 +1,8 @@
 This webserver manages all of the application logic for the Photocol webserver.
 
+### Notes from Class
+- [Feb 19th - Architecture, Databases, Framework, Project][3]
+
 ### Core functions
 - [Managing user signup/login sessions][1]
 - Getting/editing user profiles, profiles, and images
