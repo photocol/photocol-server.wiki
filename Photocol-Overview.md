@@ -6,4 +6,4 @@ The core functions of this server are:
 - Getting/editing user profiles, profiles, and images
 - Uploading images and managing ACLs
 
-[1]: https://github.com/photocol/photocol-server/wiki/User-management
+[1]: ./User-management
