@@ -2,19 +2,22 @@ Set the `Content-Type: application/json` header for all data (POST requests and 
 
 ### User-related endpoints
 #### POST `/signup`
+Create a user in the database.
 Request:
 ```json
-200 {
+{
     "username": "[username]",
     "passwordHash": "[passwordHash]"
 }
 ```
 Response:
-On success:
+On valid input:
 ```json
-{""}
+200 {
+    "status": [statusCode]
+}
 ```
-On invalid input: ```400 Response```
+On invalid input: `400`
 
 #### POST `/login`
 
