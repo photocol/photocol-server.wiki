@@ -20,7 +20,14 @@
  - Security: Usually a business requirement; Rate Limiting per user; Encryption/Hashing of sensitive user data
  - Geography
 
-**CAP Theorem**
-Consistency
-Availability
-Partition Tolerance
+**CAP Theorem** 
+Consistency ~ read after write 
+Availability 
+Partition Tolerance 
+
+**Pipe and Filter**
+ - Data pipeline (dataflow, airflow, scio, luigi)
+ - in -> [ ] -> [ ] -> [ ] -> out
+
+**Event-Based Architecture**
+ - Publish/Subscribe (Pub/Sub)
