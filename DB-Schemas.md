@@ -28,12 +28,12 @@ Junction tables are required for all of these.
 - `uid` int (owner)
 - `orig_uid` int (original uploader; if duplicated)
 
-### Collection ACL table
+### Collection ACL junction table
 - `cid` int
 - `uid` int
 - `role` int
 
-### Image-collection table
+### Image-collection junction table
 - `pid` int
 - `cid` int
 
