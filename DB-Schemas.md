@@ -1,5 +1,7 @@
 [TODO: DB type? unspecified as yet; most likely postgresql or mysql?]
 
+[TODO: need to think through some of the ACLs for images/collections]
+
 ### Overview of relationships:
 - User access to image (access control list, ACL): many-to-many
 - User access to collection (ACL): many-to-many
@@ -32,8 +34,6 @@ Junction tables are required for all of these.
 - `pid` int
 - `uid` int
 - `role` int
-
-[TODO: what happens if image and collection ACLs conflict? What happens if someone gains access to an image from a different collection, "sabotages" another collection?]
 
 ### Image-collection table
 - `pid` int
