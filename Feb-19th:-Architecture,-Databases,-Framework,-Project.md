@@ -13,5 +13,6 @@
 
 Upstream -> [S1] -> [S2] => S2 is upstream from S1
 
-Requirements/Constraints - What is acceptable latency error? (maybe a database is not the best idea - spreadsheet?)
-Security - Usually a business requirement; Rate Limiting per user; Encryption/Hashing of sensitive user data
+Requirements/Constraints
+ - Latency: What is acceptable latency error? (maybe a database is not the best idea - spreadsheet?)
+ - Security: Usually a business requirement; Rate Limiting per user; Encryption/Hashing of sensitive user data
