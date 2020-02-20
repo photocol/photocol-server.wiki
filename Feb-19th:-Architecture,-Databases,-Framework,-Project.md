@@ -39,4 +39,5 @@ Partition Tolerance
  - Stores data for access
  - Persistent (disk) storage
  - Concurrent (TCP/HTTP) 
+
 (see notes for more info)
