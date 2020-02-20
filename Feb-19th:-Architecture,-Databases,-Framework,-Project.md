@@ -32,3 +32,11 @@ Partition Tolerance
 **Event-Based Architecture**
  - Publish/Subscribe (Pub/Sub)
  - Publish something to a **Topic** and have **Subscribers**
+
+### Databases
+ - Organized collection of Data
+ - Relational Database: A collection of tables and schemas structures according to the relational model (RM) which represents data as tuples grouped into relations
+ - Stores data for access
+ - Persistent (disk) storage
+ - Concurrent (TCP/HTTP) 
+(see notes for more info)
