@@ -22,7 +22,6 @@ Junction tables are required for all of these.
 - `pid` primary key, int
 - `uri` varchar
 - `upload_date` date
-- `uid` int (owner)
 
 ### Collection ACL table
 - `cid` int
@@ -33,5 +32,9 @@ Junction tables are required for all of these.
 - `pid` int
 - `uid` int
 - `role` int
+
+### Image-collection table
+- `pid` int
+- `cid` int
 
 [1]: https://stackoverflow.com/a/7296873/2397327
