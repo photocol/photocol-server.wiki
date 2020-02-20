@@ -10,7 +10,9 @@ This webserver manages all of the application logic for the Photocol webserver.
 
 ### Main topic pages
 - [Endpoints][2]
+- [DB schemas][4]
 
 [1]: ./User-management
 [2]: ./Endpoints
-[3]: https://github.com/photocol/photocol-server/wiki/Feb-19th:-Architecture,-Databases,-Framework,-Project
+[3]: ./Feb-19th:-Architecture,-Databases,-Framework,-Project
+[4]: ./DB-schemas
