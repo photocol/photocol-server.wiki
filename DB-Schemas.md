@@ -33,6 +33,8 @@ Junction tables are required for all of these.
 - `uid` int
 - `role` int
 
+[TODO: what happens if image and collection ACLs conflict? What happens if someone gains access to an image from a different collection, "sabotages" another collection?]
+
 ### Image-collection table
 - `pid` int
 - `cid` int
