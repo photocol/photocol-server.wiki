@@ -31,3 +31,4 @@ Partition Tolerance
 
 **Event-Based Architecture**
  - Publish/Subscribe (Pub/Sub)
+ - Publish something to a **Topic** and have **Subscribers**
