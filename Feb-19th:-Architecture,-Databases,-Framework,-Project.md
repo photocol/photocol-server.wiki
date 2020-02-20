@@ -11,10 +11,16 @@
     - if item in cart, do not recommend
     - if cart \<I\> can form a meal with I<sub>N+1</sub>, recommend
 
-Upstream -> [S1] -> [S2] => S2 is upstream from S1
+**Upstream** -> [S1] -> [S2] => S2 is upstream from S1
 
-Requirements/Constraints
+**Requirements/Constraints**
  - Latency: (maybe using a database is not the best idea - spreadsheet instead?)
     - What is acceptable latency error? - Based on Season, Region, Day of Week, Time of Day
     - How do we calculate latency? - Moving Average
  - Security: Usually a business requirement; Rate Limiting per user; Encryption/Hashing of sensitive user data
+ - Geography
+
+**CAP Theorem**
+Consistency
+Availability
+Partition Tolerance
