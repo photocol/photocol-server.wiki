@@ -14,6 +14,9 @@ As described above, ACL is managed by collection, not by images (images can only
 See [DB Schemas][1] for more information on implementation.
 
 ### Standalone images
-Note that images cannot be standalone -- they must exist within some collection. [TODO: maybe create some private "default collection"?]
+Note that images cannot be standalone -- they must exist within some collection.
+
+[TODO: maybe create some private "default collection"?]
+[TODO: can implement some sort of singleton collections (collections with only one image) can be used to share a single image at a time]
 
 [1]: ./DB-schemas
