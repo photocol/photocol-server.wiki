@@ -1,30 +1,14 @@
-Set the `Content-Type: application/json` header for all data (POST requests and and JSON responses).
+Unless otherwise noted, the `Content-Type: application/json` header is set for all data (POST requests and and JSON responses). For malformed requests, an empty status `400` response will be returned; otherwise `200` will be returned, with additional information in the response.
 
 ### User-related endpoints
-#### POST `/signup`
-Create a user in the database.
-Request:
-```json
-{
-    "username": [username],
-    "passwordHash": [passwordHash]
-}
-```
-Response:
-On invalid input: `400`
-On valid input:
-```json
-200 {
-    "status": [statusCode]
-}
-```
-where `statusCode` is one of the following:
-
-0. Success
-
-[TODO: decide and add error codes here]
+|URI|Method|Description|Request|Response|Notes|
+|---|---|---|---|---|---|
+|`/signup`|POST|Create a user in the database|<pre>Content-Type: application/json<br>{<br>  "username": [username],<br>  "passwordHash": [passwordHash]<br>}</pre>|<pre>Content-Type: application/json<br>{<br>  "status": [statusCode]<br>}</pre>|`statusCode`:|
 
 #### POST `/login`
+Create a login session.
+Request:
+```json:
 
 #### GET `/logout`
 
