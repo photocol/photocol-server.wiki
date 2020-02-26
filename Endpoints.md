@@ -1,6 +1,18 @@
 Unless otherwise noted, the `Content-Type: application/json` header is set for all data (POST requests and and JSON responses). For malformed requests, an HTTP `400 Bad Request` response will be returned; otherwise HTTP status `200 OK` will be returned, with one of the following status codes and an optional payload.
 
-### Status codes
+### HTTP Status codes
+|Status|Meaning|
+|:--|:--|
+|200 OK|Success.|
+|400 Bad Request|Invalid request parameters, wrong `Content-Type` header, or malformed input.|
+|403 Forbidden|Not accessible to the public; must be signed in.|
+|404 Not Found|Entity not found or not accessible to the current viewer.|
+|418 I'm a Teapot|I'm a teapot.|
+|500 Internal Server Error|Server blew up.|
+
+### JSON Status codes
+These are for successful requests (HTTP `200: OK`).
+
 |Status|Meaning|Endpoints
 |:--|:--|:--|
 |0|Success.|all|
@@ -12,8 +24,11 @@ Unless otherwise noted, the `Content-Type: application/json` header is set for a
 |104|Not logged in.|`/logout`<br>`/userdetails`|
 |200|Invalid collection name.|`/collection/new`<br>`/collection/:collectionName/edit`|
 |201|Non-unique collection name.|`/collection/new`|
-|202|Insufficient collection permissions.|`/collection/:collectionName/delete`<br>`/collection/:collectionName/edit`<br>`/collection/:collectionName/changeacl`<br>`/collection/:collectionName/uploadImage`<br>`/collection/:collectionName/uploadaddimage`|
-|203|Description formatting or length.|`/collection/new`<br>`/collection/:collectionName/edit`|
+|202|Insufficient collection permissions.|`/collection/:collectionName/delete`<br>`/collection/:collectionName/edit`<br>`/collection/:collectionName/changeacl`<br>`/collection/:collectionName/uploadimage`|
+|203|Invalid description formatting or length.|`/collection/new`<br>`/collection/:collectionName/edit`|
+|303|Invalid image mimetype.|`/image/upload`|
+|304|Invalid image name formatting or length.|`/image/:imageuri/update`|
+|305|Invalid image description formatting or length.|`/image/:imageuri/update`|
 
 ### User-related endpoints
 |URI|Method|Description&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|Request|Response Payload|Notes&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|
@@ -24,8 +39,6 @@ Unless otherwise noted, the `Content-Type: application/json` header is set for a
 |`/userdetails`|GET|Get details about the current login session.|No data.|<pre>{<br>  "user": [User]<br>}</pre>|The `User` object consists of username.|
 
 ### Collection-related endpoints
-All of these endpoints require the user to be signed in. Otherwise, an HTTP `403 Forbidden` will be returned to the client.
-
 |URI|Method|Description&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|Request|Response Payload|Notes&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|
 |:--|:--|:--|:--|:--|:--|
 |`/collection/new`|POST|Create a new collection.|<pre>{<br>  "name": [collectionName]<br>  "desc": [description]<br>  "public": [isPublic?]<br>}</pre>|No payload.|None.|
@@ -33,8 +46,16 @@ All of these endpoints require the user to be signed in. Otherwise, an HTTP `403
 |`/collection/:collectionName/edit`|POST|Update various attributes of a collection.|Specifying any of the following parameters will allow updating those attributes of the collection.<pre>{<br>  "name": [newCollectionName]<br>  "desc": [newDescription]<br>  "public": [isPublic?]<br>}</pre>|No payload.|None.|
 |`/collection/:collectionName/changeacl`|POST|Add/remove edit a user's ACL role for a collection, as described in [Access control design][1].|<pre>{<br>  "aclRecords": [<br>    {<br>      "username": [username],<br>      "role": [adjustedRole]<br>    },<br>    // \...<br>  ]<br>}</pre>|No payload.|None.|
 |`/collection/:collectionName/addimage`|POST|Add an image already uploaded to the user's account.|<pre>{<br>  "imageUri": [imageURI]<br>}</pre>|No payload.|None.|
-|`/collection/:collectionName/uploadaddimage`|PUT|Upload an image and add it to this collection and the user's account. (See more details under `/uploadimage` endpoint.)|<pre>{<br>  "name": [imageName],<br>  "desc": [imageDescription]<br>}</pre>|No payload.|None.|
 
 TODO: endpoint for reordering collections and adding collaborators. First have to create a structure to allow and store ordering of a collection.
+
+### Image-related endpoints
+
+|URI|Method|Description&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|Request|Response Payload|Notes&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|
+|:--|:--|:--|:--|:--|:--|
+|`/image/:imageuri`|GET|The endpoint to control image access (i.e., this is the permalink for uploaded images). This will only show for a viewer if they have view access to at least one collection containing this image, and caching prevents other users from viewing private images.|No data.|`Response-type: [mimetype]`<br>(Raw image data.)|Not a JSON response.|
+|`/image/upload`|PUT|Upload an image. This will be saved to the current user, and should be followed with a request to change the attributes of the image. A default (unique) name and empty description will be provided for this image, in the case that this upload fails but the subsequent attribute change doesn't occur. Image URI is randomly generated, and returned.|`Content-Type: [mimetype]`<br>(Raw image data.)|<pre>{<br>  "imageUri": [imageURI]<br>}</pre>|Not a JSON request. Idempotent; also used to replace an image.|
+|`/image/:imageuri/update`|POST|Edit an image's parameters.|<pre>{<br>  "name": [imageName],<br>  "desc": [imageDescription]<br>}</pre>|No payload.|None.|
+|`/image/:imageuri/duplicate`|POST|Creates a copy of the image (with a separate URI and detached attributes) to the current user.|No data.|<pre>{<br>  "imageUri": [imageURI]<br>}</pre>|
 
 [1]: ./Access-control-design
