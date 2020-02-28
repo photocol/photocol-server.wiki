@@ -22,6 +22,7 @@ These are for successful requests (HTTP `200: OK`).
 |102|Username not found.|`/login`|
 |103|Invalid credentials.|`/login`|
 |104|Not logged in.|`/logout`<br>`/userdetails`|
+|105|Already logged in.|`/signup`<br>`/login`|
 |200|Invalid collection name.|`/collection/new`<br>`/collection/:collectionName/edit`|
 |201|Non-unique collection name.|`/collection/new`|
 |202|Insufficient collection permissions.|`/collection/:collectionName/delete`<br>`/collection/:collectionName/edit`<br>`/collection/:collectionName/changeacl`<br>`/collection/:collectionName/uploadimage`|
