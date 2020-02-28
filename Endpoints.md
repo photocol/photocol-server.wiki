@@ -13,23 +13,23 @@ Unless otherwise noted, the `Content-Type: application/json` header is set for a
 ### JSON Status codes
 These are for successful requests (HTTP `200: OK`).
 
-|Status|Meaning|Endpoints
-|:--|:--|:--|
-|0|Success.|all|
-|1|Misc.; returns error message as payload.|for debugging and external errors|
-|100|Non-unique credentials.|`/signup`|
-|101|Invalid username.|`/signup`|
-|102|Username not found.|`/login`|
-|103|Invalid credentials.|`/login`|
-|104|Not logged in.|`/logout`<br>`/userdetails`|
-|105|Already logged in.|`/signup`<br>`/login`|
-|200|Invalid collection name.|`/collection/new`<br>`/collection/:collectionName/edit`|
-|201|Non-unique collection name.|`/collection/new`|
-|202|Insufficient collection permissions.|`/collection/:collectionName/delete`<br>`/collection/:collectionName/edit`<br>`/collection/:collectionName/changeacl`<br>`/collection/:collectionName/uploadimage`|
-|203|Invalid description formatting or length.|`/collection/new`<br>`/collection/:collectionName/edit`|
-|303|Invalid image mimetype.|`/image/upload`|
-|304|Invalid image name formatting or length.|`/image/:imageuri/update`|
-|305|Invalid image description formatting or length.|`/image/:imageuri/update`|
+|Status|Code|Meaning|Endpoints
+|:--|:--|:--|:--|
+|0|`STATUS_OK`|Success.|all|
+|1|`STATUS_MISC`|Misc.; returns error message as payload.|for debugging and external errors|
+|100|`STATUS_CREDENTIALS_NOT_UNIQUE`|Non-unique credentials.|`/signup`|
+|101|`STATUS_USERNAME_INVALID`|Invalid username.|`/signup`|
+|102|`STATUS_USERNAME_NOT_FOUND`|Username not found.|`/login`|
+|103|`STATUS_CREDENTIALS_INVALID`|Invalid credentials.|`/login`|
+|104|`STATUS_NOT_LOGGED_IN`|Not logged in.|`/logout`<br>`/userdetails`|
+|105|`STATUS_LOGGED_IN`|Already logged in.|`/signup`<br>`/login`|
+|200|`STATUS_COLLECTION_NAME_INVALID`|Invalid collection name.|`/collection/new`<br>`/collection/:collectionName/edit`|
+|201|`STATUS_COLLECTION_NAME_NOT_UNIQUE`|Non-unique collection name.|`/collection/new`|
+|202|`STATUS_INSUFFICIENT_COLLECTION_PERMISSIONS`|Insufficient collection permissions.|`/collection/:collectionName/delete`<br>`/collection/:collectionName/edit`<br>`/collection/:collectionName/changeacl`<br>`/collection/:collectionName/uploadimage`|
+|203|`STATUS_INVALID_COLLECTION_DESCRIPTION`|Invalid description formatting or length.|`/collection/new`<br>`/collection/:collectionName/edit`|
+|303|`STATUS_IMAGE_MIMETYPE_INVALID`|Invalid image mimetype.|`/image/upload`|
+|304|`STATUS_IMAGE_NAME_INVALID`|Invalid image name formatting or length.|`/image/:imageuri/update`|
+|305|`STATUS_IMAGE_DESCRIPTION_INVALID`|Invalid image description formatting or length.|`/image/:imageuri/update`|
 
 ### User-related endpoints
 |URI|Method|Description&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|Request|Response Payload|Notes&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|
