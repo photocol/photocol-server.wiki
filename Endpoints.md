@@ -4,6 +4,7 @@ Unless otherwise noted, the `Content-Type: application/json` header is set for a
 |Status|Meaning|
 |:--|:--|
 |200 OK|Success.|
+|304 Not Modified|For caching (image resources).|
 |400 Bad Request|Invalid request parameters, wrong `Content-Type` header, or malformed input.|
 |403 Forbidden|Not accessible to the public; must be signed in.|
 |404 Not Found|Entity not found or not accessible to the current viewer.|
