@@ -19,11 +19,12 @@ These are for successful requests (HTTP `200: OK`).
 |0|`STATUS_OK`|Success.|all|
 |1|`STATUS_MISC`|Misc.; returns error message as payload.|for debugging and external errors|
 |100|`STATUS_CREDENTIALS_NOT_UNIQUE`|Non-unique credentials.|`/signup`|
-|101|`STATUS_USERNAME_INVALID`|Invalid username.|`/signup`|
-|102|`STATUS_USERNAME_NOT_FOUND`|Username not found.|`/login`|
-|103|`STATUS_CREDENTIALS_INVALID`|Invalid credentials.|`/login`|
-|104|`STATUS_NOT_LOGGED_IN`|Not logged in.|`/logout`<br>`/userdetails`|
-|105|`STATUS_LOGGED_IN`|Already logged in.|`/signup`<br>`/login`|
+|101|`STATUS_USER_FOUND`|User exists.|`/signup`|
+|102|`STATUS_USER_NOT_FOUND`|User not found.|`/login`|
+|103|`STATUS_USER_INVALID`|User invalid.|`/login`|
+|104|`STATUS_CREDENTIALS_INVALID`|Invalid credentials.|`/login`|
+|105|`STATUS_NOT_LOGGED_IN`|Not logged in.|`/logout`<br>`/userdetails`|
+|106|`STATUS_LOGGED_IN`|Already logged in.|`/signup`<br>`/login`|
 |200|`STATUS_COLLECTION_NAME_INVALID`|Invalid collection name.|`/collection/new`<br>`/collection/:collectionName/edit`|
 |201|`STATUS_COLLECTION_NAME_NOT_UNIQUE`|Non-unique collection name.|`/collection/new`|
 |202|`STATUS_INSUFFICIENT_COLLECTION_PERMISSIONS`|Insufficient collection permissions.|`/collection/:collectionName/delete`<br>`/collection/:collectionName/edit`<br>`/collection/:collectionName/changeacl`<br>`/collection/:collectionName/uploadimage`|
