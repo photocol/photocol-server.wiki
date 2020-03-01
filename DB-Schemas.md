@@ -12,9 +12,9 @@ Junction tables are required for all of these.
 
 ### User table
 - `uid` primary key, int
+- `email` varchar
 - `username` varchar
 - `password` varchar
-- `email` varchar
 - [TODO: other data???]
 
 ### Collection table
