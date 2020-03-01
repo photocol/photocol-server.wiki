@@ -14,6 +14,7 @@ Junction tables are required for all of these.
 - `uid` primary key, int
 - `username` varchar
 - `password` varchar
+- `email` varchar
 - [TODO: other data???]
 
 ### Collection table
