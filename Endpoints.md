@@ -32,6 +32,7 @@ These are for successful requests (HTTP `200: OK`).
 |303|`STATUS_IMAGE_MIMETYPE_INVALID`|Invalid image mimetype.|`/image/upload`|
 |304|`STATUS_IMAGE_NAME_INVALID`|Invalid image name formatting or length.|`/image/:imageuri/update`|
 |305|`STATUS_IMAGE_DESCRIPTION_INVALID`|Invalid image description formatting or length.|`/image/:imageuri/update`|
+|306|`STATUS_IMAGE_NOT_FOUND`|Image not found.|None -- internal use only.|
 
 ### User-related endpoints
 |URI|Method|Description&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|Request|Response Payload|Notes&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|
