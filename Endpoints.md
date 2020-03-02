@@ -17,7 +17,7 @@ These are for successful requests (HTTP `200: OK`).
 |Status|Code|Meaning|Endpoints
 |:--|:--|:--|:--|
 |0|`STATUS_OK`|Success.|all|
-|1|`STATUS_MISC`|Misc.; returns error message as payload.|for debugging and external errors|
+|1|`STATUS_MISC`|Misc.; returns error message as payload.|Used for context-specific, internal contexts to signal not STATUS_OK.|
 |100|`STATUS_CREDENTIALS_NOT_UNIQUE`|Non-unique credentials.|`/signup`|
 |101|`STATUS_USER_FOUND`|User exists.|`/signup`|
 |102|`STATUS_USER_NOT_FOUND`|User not found.|`/login`|
