@@ -11,15 +11,16 @@ Junction tables are required for all of these.
 - [Access control design][2]
 
 ### User table
-- `uid` primary key, int
-- `email` varchar
+- `uid` primary key, int, auto_increment
+- `email` varchar, unique
 - `username` varchar
 - `password` varchar
-- [TODO: other data???]
 
 ### Collection table
-- `cid` primary key, int
-- `public` boolean
+- `cid` primary key, int, auto_increment
+- `name` varchar
+- `uri` varchar
+- `pub` boolean
 
 ### Image table
 - `pid` primary key, int
