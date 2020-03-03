@@ -45,11 +45,13 @@ These are for successful requests (HTTP `200: OK`).
 ### Collection-related endpoints
 |URI|Method|Description&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|Request|Response Payload|Notes&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|
 |:--|:--|:--|:--|:--|:--|
+|`/usercollections`|GET|Get the list of all collections the user has access to.|No data.|<pre>[<br>  {<br>    "uri": [uri],<br>    "name": [name],<br>    "aclList": [{<br>      "email": "current user",<br>      "role": [userRole]<br>      }]<br>  }<br>]</pre>|None.|
 |`/collection/new`|POST|Create a new collection.|<pre>{<br>  "name": [collectionName]<br>  "desc": [description]<br>  "public": [isPublic?]<br>}</pre>|No payload.|None.|
-|`/collection/:collectionName/delete`|POST|Delete a collection.|No data.|No payload.|None.|
-|`/collection/:collectionName/edit`|POST|Update various attributes of a collection.|Specifying any of the following parameters will allow updating those attributes of the collection.<pre>{<br>  "name": [newCollectionName]<br>  "desc": [newDescription]<br>  "public": [isPublic?]<br>}</pre>|No payload.|None.|
-|`/collection/:collectionName/changeacl`|POST|Add/remove edit a user's ACL role for a collection, as described in [Access control design][1].|<pre>{<br>  "aclRecords": [<br>    {<br>      "username": [username],<br>      "role": [adjustedRole]<br>    },<br>    // \...<br>  ]<br>}</pre>|No payload.|None.|
-|`/collection/:collectionName/addimage`|POST|Add an image already uploaded to the user's account.|<pre>{<br>  "imageUri": [imageURI]<br>}</pre>|No payload.|None.|
+|`/collection/:collectionuri/delete`|POST|Delete a collection.|No data.|No payload.|None.|
+|`/collection/:collectionuri/edit`|POST|Update various attributes of a collection.|Specifying any of the following parameters will allow updating those attributes of the collection.<pre>{<br>  "name": [newCollectionName]<br>  "desc": [newDescription]<br>  "public": [isPublic?]<br>}</pre>|No payload.|None.|
+|`/collection/:collectionuri/changeacl`|POST|Add/remove edit a user's ACL role for a collection, as described in [Access control design][1].|<pre>{<br>  "aclRecords": [<br>    {<br>      "username": [username],<br>      "role": [adjustedRole]<br>    },<br>    // \...<br>  ]<br>}</pre>|No payload.|None.|
+|`/collection/:collectionuri/addimage`|POST|Add an image already uploaded to the user's account.|<pre>{<br>  "imageUri": [imageURI]<br>}</pre>|No payload.|None.|
+|`/collection/:collectionuri/photos`|GET|Get the list of all photos in the given collection, assuming the current user has access permissions to the given collection.|No data.|<pre>[<br>  {<br>    "uri": [uri],<br>    "description": [description],<br>    "upload_date": [upload_date]<br>  }<br>]</pre>|None.|
 
 TODO: endpoint for reordering collections and adding collaborators. First have to create a structure to allow and store ordering of a collection.
 
@@ -57,6 +59,7 @@ TODO: endpoint for reordering collections and adding collaborators. First have t
 
 |URI|Method|Description&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|Request|Response Payload|Notes&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|
 |:--|:--|:--|:--|:--|:--|
+|`/userphotos`|GET|Get the list of all photos owned by the current user.|No data.|<pre>[<br>  {<br>    "uri": [uri],<br>    "description": [description],<br>    "upload_date": [upload_date]<br>  }<br>]</pre>|None.|
 |`/image/:imageuri`|GET|The endpoint to control image access (i.e., this is the permalink for uploaded images). This will only show for a viewer if they have view access to at least one collection containing this image, and caching prevents other users from viewing private images.|No data.|`Response-type: [mimetype]`<br>(Raw image data.)|Not a JSON response.|
 |`/image/upload`|PUT|Upload an image. This will be saved to the current user, and should be followed with a request to change the attributes of the image. A default (unique) name and empty description will be provided for this image, in the case that this upload fails but the subsequent attribute change doesn't occur. Image URI is randomly generated, and returned.|`Content-Type: [mimetype]`<br>(Raw image data.)|<pre>{<br>  "imageUri": [imageURI]<br>}</pre>|Not a JSON request. Idempotent; also used to replace an image.|
 |`/image/:imageuri/update`|POST|Edit an image's parameters.|<pre>{<br>  "name": [imageName],<br>  "desc": [imageDescription]<br>}</pre>|No payload.|None.|
